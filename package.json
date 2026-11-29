@@ -4,6 +4,16 @@
   "private": true,
   "description": "A shared sound button stage with persistent counters.",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "cf:dev": "wrangler dev",
+    "cf:deploy": "wrangler deploy",
+    "cf:db:create": "wrangler d1 create ciallo-db",
+    "cf:db:schema": "wrangler d1 execute ciallo-db --remote --file=./schema.sql",
+    "cf:db:seed": "wrangler d1 execute ciallo-db --remote --file=./seed.sql",
+    "cf:db:local": "wrangler d1 execute ciallo-db --local --file=./schema.sql && wrangler d1 execute ciallo-db --local --file=./seed.sql",
+    "cf:tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.0"
   }
 }
