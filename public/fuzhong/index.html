@@ -19,7 +19,8 @@
       <header class="topbar">
         <a class="brand" href="#top" aria-label="回到顶部">
           <span class="brand-mark">附</span>
-          <span>广西民族师范学院附属中学</span>
+          <span class="brand-long">广西民族师范学院附属中学</span>
+          <span class="brand-short">民师院附中</span>
         </a>
         <nav class="site-nav" aria-label="站点导航">
           <a class="nav-link" href="/">主页<span class="nav-arrow">←</span></a>
@@ -31,7 +32,7 @@
       <section class="hero" id="top">
         <div class="eyebrow"><span>01</span> GXMSNU AFFILIATED HIGH SCHOOL</div>
         <h1>成就每一位学生的<br /><em>美好未来</em></h1>
-        <p class="intro">广西民族师范学院附属中学 · 广西示范性普通高中<br class="desktop-only" />崇左市人民政府投资兴建，高起点、高标准的现代化公办学校</p>
+        <p class="intro"><span class="intro-line">广西民族师范学院附属中学 · 广西示范性普通高中</span><span class="intro-line">崇左市人民政府投资兴建，高起点、高标准的现代化公办学校</span></p>
         <div class="hero-note"><span class="note-line"></span><span>DEMONSTRATIVE HIGH SCHOOL OF GUANGXI</span></div>
       </section>
 
@@ -136,26 +137,77 @@
         <figcaption><span>FIG.02 — CAMPUS AERIAL</span><span>鸟瞰 · 230 亩现代化校园</span></figcaption>
       </figure>
 
-      <section class="section poster reveal" id="poster">
-        <div class="section-head reveal">
-          <div class="eyebrow"><span>07</span> CAMPUS POSTER</div>
-          <h2>笃信励学 · 崇德向善</h2>
-          <p class="section-intro">选择民师院附中，启航卓越未来。</p>
+      <section class="section wall" id="wall" aria-labelledby="wall-title">
+        <div class="wall-head reveal">
+          <div class="wall-head-copy">
+            <div class="eyebrow"><span>07</span> CELEBRITY CAMPAIGN WALL</div>
+            <h2 id="wall-title">名人宣传墙</h2>
+            <p class="section-intro">为附中拍摄的三张名人宣传海报。<br class="desktop-only" />点击任意画面放大，逐张翻阅。</p>
+          </div>
+          <div class="wall-badge">
+            <strong>03</strong>
+            <span>POSTERS<br />点击查看</span>
+          </div>
         </div>
-        <div class="poster-grid">
-          <figure class="poster-figure reveal">
-            <img src="images/school_poster.webp" alt="民师院附中宣传海报" />
-            <figcaption><span>FIG.03 — OFFICIAL POSTER</span><span>招生宣传海报</span></figcaption>
-          </figure>
-          <figure class="poster-figure reveal">
-            <img src="images/xuefeng.webp" alt="民师院附中趣味宣传 · 长跑篇" />
-            <figcaption><span>FIG.04 — TRACK &amp; FIELD</span><span>趣味宣传 · 长跑篇</span></figcaption>
-          </figure>
-          <figure class="poster-figure reveal">
-            <img src="images/laoda.webp" alt="民师院附中趣味宣传 · 停机坪篇" />
-            <figcaption><span>FIG.05 — HELIPAD</span><span>趣味宣传 · 停机坪篇</span></figcaption>
-          </figure>
-        </div>
+
+        <ul class="wall-grid" data-wall-grid>
+          <li class="reveal" style="--ar: 0.914">
+            <button class="wall-card" type="button" data-tag="FIG.03 — THE VISIONARY" aria-label="放大查看：埃隆·马斯克，特斯拉与 SpaceX 创始人">
+              <span class="wall-frame">
+                <img src="images/school_poster.webp" width="1199" height="1312" alt="民师院附中宣传海报 · 埃隆·马斯克" loading="lazy" decoding="async" />
+                <span class="wall-shade" aria-hidden="true"></span>
+                <span class="wall-zoom" aria-hidden="true"></span>
+              </span>
+              <span class="wall-meta">
+                <span class="wall-num">01</span>
+                <span class="wall-text">
+                  <span class="wall-name">埃隆·马斯克</span>
+                  <span class="wall-role">特斯拉 · SpaceX 创始人</span>
+                </span>
+                <span class="wall-open" aria-hidden="true">放大<span class="wall-open-arrow">↗</span></span>
+              </span>
+            </button>
+          </li>
+          <li class="reveal" style="--ar: 1.777">
+            <button class="wall-card" type="button" data-tag="FIG.04 — THE MENTOR" aria-label="放大查看：张雪峰，考研规划讲师">
+              <span class="wall-frame">
+                <img src="images/xuefeng.webp" width="1672" height="941" alt="民师院附中趣味宣传海报 · 长跑篇 · 张雪峰" loading="lazy" decoding="async" />
+                <span class="wall-shade" aria-hidden="true"></span>
+                <span class="wall-zoom" aria-hidden="true"></span>
+              </span>
+              <span class="wall-meta">
+                <span class="wall-num">02</span>
+                <span class="wall-text">
+                  <span class="wall-name">张雪峰</span>
+                  <span class="wall-role">考研规划讲师 · 峰学蔚来创始人</span>
+                </span>
+                <span class="wall-open" aria-hidden="true">放大<span class="wall-open-arrow">↗</span></span>
+              </span>
+            </button>
+          </li>
+          <li class="reveal" style="--ar: 1.333">
+            <button class="wall-card" type="button" data-tag="FIG.05 — THE LEGEND" aria-label="放大查看：科比·布莱恩特，篮球名宿">
+              <span class="wall-frame">
+                <img src="images/laoda.webp" width="1448" height="1086" alt="民师院附中趣味宣传海报 · 停机坪篇 · 科比·布莱恩特" loading="lazy" decoding="async" />
+                <span class="wall-shade" aria-hidden="true"></span>
+                <span class="wall-zoom" aria-hidden="true"></span>
+              </span>
+              <span class="wall-meta">
+                <span class="wall-num">03</span>
+                <span class="wall-text">
+                  <span class="wall-name">科比·布莱恩特</span>
+                  <span class="wall-role">篮球名宿 · 24 号</span>
+                </span>
+                <span class="wall-open" aria-hidden="true">放大<span class="wall-open-arrow">↗</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+
+        <p class="wall-foot reveal">
+          <span class="wall-foot-hint"><span class="wall-key wall-key-desktop">←</span><span class="wall-key wall-key-desktop">→</span><span class="wall-key wall-key-mobile">滑动</span>切换海报</span>
+          <span class="wall-foot-hint"><span class="wall-key">ESC</span>关闭 · 点击画面外的区域也可退出</span>
+        </p>
       </section>
 
       <footer>
@@ -164,6 +216,52 @@
         <span>素材来源：百度百科等公开资料</span>
       </footer>
     </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-name" hidden>
+      <div class="lightbox-scrim" data-close></div>
+      <div class="lightbox-chrome">
+        <div class="lightbox-top">
+          <span class="lightbox-tag" id="lightbox-tag">FIG.03 — THE VISIONARY</span>
+          <button class="lightbox-close" type="button" data-close aria-label="关闭（ESC）">
+            <span class="lightbox-close-ring" aria-hidden="true"></span>
+            <span class="lightbox-close-label" aria-hidden="true">关闭 · ESC</span>
+          </button>
+        </div>
+
+        <div class="lightbox-stage">
+          <button class="lightbox-arrow prev" type="button" data-prev aria-label="上一张">
+            <span class="arrow-glyph" aria-hidden="true">←</span>
+            <span class="arrow-label" aria-hidden="true">上一张</span>
+          </button>
+
+          <figure class="lightbox-figure">
+            <div class="lightbox-img-wrap">
+              <img class="lightbox-img" id="lightbox-img" alt="" />
+            </div>
+          </figure>
+
+          <button class="lightbox-arrow next" type="button" data-next aria-label="下一张">
+            <span class="arrow-glyph" aria-hidden="true">→</span>
+            <span class="arrow-label" aria-hidden="true">下一张</span>
+          </button>
+        </div>
+
+        <div class="lightbox-caption">
+          <div class="lightbox-id">
+            <span class="lightbox-index" id="lightbox-index">01 / 03</span>
+            <h3 id="lightbox-name">埃隆·马斯克</h3>
+            <p id="lightbox-role">特斯拉 · SpaceX 创始人</p>
+          </div>
+          <div class="lightbox-progress">
+            <span class="lightbox-bar"><span id="lightbox-bar-fill"></span></span>
+            <span class="lightbox-count" id="lightbox-count">3 张海报</span>
+          </div>
+        </div>
+
+        <div class="lightbox-thumbs" id="lightbox-thumbs" role="group" aria-label="全部海报缩略图"></div>
+      </div>
+    </div>
+
     <script src="/stats.js"></script>
     <script src="app.js"></script>
   </body>
