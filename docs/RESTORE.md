@@ -1,8 +1,9 @@
 # 0721 Ciallo 小按钮 — 部署与恢复手册
 
-> 最后更新：2026-11-29
+> 最后更新：2026-12-17
 > 适用主机：`192.168.10.222`（斐讯 N1 / Amlogic S905d / Armbian 26.11 bookworm / aarch64）
 > 公网入口：https://0721.gorsu.ch （mefrp 隧道）
+> 网络接入：**仅无线** `wlan0`，静态 `192.168.10.222/24`（2026-12-17 起，见「九、网络接入」）
 
 这份文档的用途：**机器坏了、系统重装了、或者你一年后忘了怎么搭的**，照着它能把站点原样恢复。
 
@@ -376,6 +377,8 @@ Environment=GIT_TERMINAL_PROMPT=0
 ```
 主机           192.168.10.222  (斐讯 N1, S905d, aarch64)
 系统           Armbian 26.11 bookworm / kernel 6.12.117-ophub
+网络接口       wlan0 无线常驻（eth0 已在 NetworkManager 中停用）
+网络参数       静态 192.168.10.222/24  网关 192.168.10.1  DNS 192.168.10.1,223.5.5.5
 Node           v18.20.4
 certbot        2.1.0
 mefrpc         MEFrp_0.67.1_20260626_af59eefd
@@ -423,3 +426,84 @@ curl -s http://127.0.0.1:7210/api/counts
 certbot renew --force-renewal
 systemctl restart mefrpc
 ```
+
+---
+
+## 九、网络接入（2026-12-17 起：无线常驻）
+
+路由器（锐捷，`192.168.10.1`）不支持 DHCP 静态绑定，所以 `.222` 改为**主机端静态指定**，只走无线网卡，不再依赖路由器分配地址。
+
+### 当前配置
+
+| 项目 | 值 |
+|---|---|
+| 无线接口 | `wlan0`，连接 2.4GHz 的 SSID `CMCC-0721`（同名 5G 信号 `CMCC-0721-5G` 未配置） |
+| NetworkManager 配置 | `CMCC-0721` → `/etc/NetworkManager/system-connections/CMCC-0721.nmconnection`（权限 600，内含 Wi-Fi 密码，**不写进仓库**） |
+| IPv4 | 静态 `192.168.10.222/24`，网关 `192.168.10.1`，DNS `192.168.10.1`、`223.5.5.5`（`ignore-auto-dns yes`） |
+| 自动连接 | 开（开机自启、掉线重连） |
+| 有线 `eth0` | 配置 `Wired connection 1` 仍保留但已停用：`connection.autoconnect no`、`ipv4.method disabled`、`ipv6.method disabled`。网线插着也不会启用、不会占用 `.222` |
+
+改前的原始无线配置（DHCP 自动获取）备份在 `/root/nm-backup-20261217/CMCC-0721.nmconnection`（仅 root 可读）。
+
+### 快速体检
+
+```bash
+nmcli -f DEVICE,STATE,CONNECTION dev status   # 期望只有 wlan0 是 connected / CMCC-0721
+nmcli -f DEVICE,STATE,CONNECTION dev status | grep eth0   # 期望 disconnected
+ip -br addr show wlan0                        # 期望 192.168.10.222/24
+ip route | grep default                       # 期望只有 default via 192.168.10.1 dev wlan0 proto static
+getent hosts www.baidu.com                    # DNS 解析
+ping -c 2 223.5.5.5
+curl -s -o /dev/null -w '%{http_code}\n' https://0721.gorsu.ch/
+systemctl is-active ciallo-web ciallo-redirect mefrpc
+```
+
+### 从零配置无线（重装系统后）
+
+Wi-Fi 密码不在仓库里，需自行填写；下方 `<Wi-Fi 密码>` 只是占位符。
+
+```bash
+nmcli con add type wifi con-name "CMCC-0721" ifname wlan0 ssid "CMCC-0721" \
+  wifi-sec.key-mgmt wpa-psk wifi-sec.psk '<Wi-Fi 密码>' \
+  ipv4.method manual ipv4.addresses 192.168.10.222/24 \
+  ipv4.gateway 192.168.10.1 ipv4.dns "192.168.10.1 223.5.5.5" ipv4.ignore-auto-dns yes \
+  ipv6.method auto connection.autoconnect yes
+nmcli con up "CMCC-0721"
+```
+
+然后停用有线的自动占位（**必须先让 `eth0` 不再拿 `.222`，否则有线先连上时两边地址冲突**）：
+
+```bash
+nmcli con mod "Wired connection 1" connection.autoconnect no ipv4.method disabled ipv6.method disabled
+```
+
+### 回滚为「无线 DHCP + 有线自动获取」
+
+```bash
+# 1) 还原改前的无线配置（文件内含原 Wi-Fi 密码）
+cp -a /root/nm-backup-20261217/CMCC-0721.nmconnection /etc/NetworkManager/system-connections/
+chmod 600 /etc/NetworkManager/system-connections/CMCC-0721.nmconnection
+nmcli con reload
+# 2) 有线恢复自动获取
+nmcli con mod "Wired connection 1" connection.autoconnect yes ipv4.method auto ipv6.method auto
+# 3) 让无线重新激活
+nmcli con up "CMCC-0721"
+```
+
+### 坑 8：`nmcli dev disconnect wlan0` 之后不会自动重连
+
+`nmcli dev disconnect wlan0` 是「手动断开」，NetworkManager 会把接口挂起、暂停自动连接，必须再 `nmcli con up "CMCC-0721"` 或重启才会回来。如果此时有线又被设为 `autoconnect no`，两条链路会同时失效，只能到机器旁重启处理。**不要拿这条命令做「断线演练」或模拟拔网线。**
+
+同理，不要用 `nmcli con down "CMCC-0721"` 做测试；验证自动重连请用真实的「整机重启」来测。
+
+### 临时改走有线
+
+有线已设成不自动连接，需要手动启用；注意有线的地址由路由器 DHCP 分配（未必还是 `.222`），且切换过程中当前无线 SSH 会断开，建议在本地键盘/串口上操作：
+
+```bash
+nmcli con mod "Wired connection 1" ipv4.method auto ipv6.method auto
+nmcli dev disconnect wlan0
+nmcli con up "Wired connection 1"
+```
+
+要回到无线常驻：`nmcli con up "CMCC-0721"`，再把有线按「当前配置」里的命令停用。**任何时候不要让 `eth0` 和 `wlan0` 同时持有 `.222`。**
